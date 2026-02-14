@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Call Tracker</title>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel: rgba(255,255,255,.06);
+      --text:#eaf0ff;
+      --muted: rgba(234,240,255,.7);
+      --stroke: rgba(255,255,255,.10);
+      --btn: rgba(255,255,255,.08);
+      --btn2: rgba(255,255,255,.12);
+      --safe-top: env(safe-area-inset-top);
+      --safe-bot: env(safe-area-inset-bottom);
+    }
+    html,body{height:100%; margin:0; background:var(--bg); color:var(--text); font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial;}
+    .app{height:100%;display:flex;flex-direction:column;padding-top: var(--safe-top);padding-bottom: var(--safe-bot);}
+    .topbar{display:flex;align-items:center;gap:10px;padding:12px;background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0));border-bottom:1px solid var(--stroke);}
+    .title b{font-size:14px}
+    .title span{font-size:12px;color:var(--muted)}
+    .actions{margin-left:auto;display:flex;gap:8px;}
+    .btn{border:1px solid var(--stroke);background:var(--btn);color:var(--text);padding:8px 10px;border-radius:10px;font-size:12px;text-decoration:none;}
+    .frameWrap{flex:1;padding:10px;}
+    .frame{width:100%;height:100%;border:1px solid var(--stroke);border-radius:14px;overflow:hidden;background:var(--panel);}
+    iframe{width:100%;height:100%;border:0;background:white;}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="title">
+        <b>Call Tracker</b>
+        <span>Google Sheet PWA</span>
+      </div>
+      <div class="actions">
+        <a class="btn" id="openExternal" href="#" target="_blank">Open</a>
+        <a class="btn" id="refreshBtn" href="#">Refresh</a>
+      </div>
+    </div>
+    <div class="frameWrap">
+      <div class="frame">
+        <iframe id="sheetFrame"
+          src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSPHf5EVHH7zFir3ogvP15cY_oLECgGm0l0o_LXsPe6NzIgMyvbKGgtHAKt6RxO5MyLU73Xds5kn9Pa/pubhtml?widget=true&headers=false">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+<script>
+const VIEW_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vSPHf5EVHH7zFir3ogvP15cY_oLECgGm0l0o_LXsPe6NzIgMyvbKGgtHAKt6RxO5MyLU73Xds5kn9Pa/pubhtml?widget=true&headers=false";
+document.getElementById("openExternal").href=VIEW_URL;
+document.getElementById("refreshBtn").onclick=e=>{e.preventDefault();sheetFrame.src=sheetFrame.src;}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js");}
+</script>
+</body>
+</html>
